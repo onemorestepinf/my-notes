@@ -43,7 +43,7 @@ select{width:auto;max-width:100%}
 #side button span:last-child:not(:first-child){font-size:14px;opacity:.8;font-variant-numeric:tabular-nums}
 #side button[aria-current=true]{background:var(--sel);color:var(--selink);font-weight:600}
 #side h2{font-size:14px;font-weight:500;opacity:.8;margin:18px 12px 4px}
-#side #sRec{background:var(--sel);color:var(--selink);justify-content:center;font-weight:700;margin-bottom:6px}#side #sNew{border:1px solid color-mix(in srgb,var(--sideink) 35%,transparent);justify-content:center;font-weight:600;margin-bottom:10px}
+#side #sRec{background:var(--sel);color:var(--selink);justify-content:center;font-weight:700;margin-bottom:6px}#side #sSync{margin:-4px 0 10px;border:1px solid color-mix(in srgb,var(--sideink) 35%,transparent)}#side #sNew{border:1px solid color-mix(in srgb,var(--sideink) 35%,transparent);justify-content:center;font-weight:600;margin-bottom:10px}
 #list{border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .bar{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .bar h2{margin:0;font-size:20px;line-height:1.25}
@@ -58,7 +58,7 @@ select{width:auto;max-width:100%}
 <div id="app" data-view="list">
 <nav id="side" aria-label="Menu">
   <h1>My Notes</h1>
-  <button id="sRec">Record</button><button id="sNew">New Note</button>
+  <button id="sRec">Record</button><button id="sNew">New Note</button><button id="sSync"><span>Sync</span><span id="sAt"></span></button>
   <div id="sNav"></div>
   <h2>Topics</h2>
   <div id="sTopics"></div>
@@ -178,12 +178,12 @@ select{width:auto;max-width:100%}
 <section id="sync" aria-label="가져오기와 저장"><div class="wrap">
   <h2>Import &amp; Backup</h2>
   <section><h3>메뉴 색</h3><p>누르면 바로 바뀝니다. 고른 색은 이 기기에 남습니다.</p><div class="row" id="sides"></div></section>
-  <section><h3>Google Drive에서 가져오기</h3><p>Drive의 회의록 폴더와 메모 폴더를 살펴보고 새 md 파일만 가져옵니다. 앱에서 고친 노트는 덮어쓰지 않습니다.</p><div class="row"><button id="dCheck" class="main">새 파일 확인</button><button id="dGet" class="main" hidden></button></div><p id="dMsg" class="dim" role="status" style="margin-top:10px"></p></section>
+  <section><h3>Sync</h3><p>Drive의 새 회의록과 메모를 가져오고, 할 일 체크와 앱에서 고친 내용을 Drive에 저장합니다. Claude가 이 내용을 읽어 주간 리포트를 씁니다. 앱에서 고친 노트는 덮어쓰지 않습니다.</p><div class="row"><button id="dSync" class="main">Sync</button><button id="dCheck" class="plain">새 파일 확인만</button><button id="dGet" class="plain" hidden></button></div><p id="dMsg" class="dim" role="status" style="margin-top:10px"></p><p id="dOut" class="dim" role="status"></p></section>
   <section><h3>파일로 가져오기</h3><p>md 파일 여러 개나 Obsidian vault를 압축한 zip을 넣으세요. 이름이 같은 노트는 새 내용으로 바뀝니다. 앱에서 고친 노트는 그대로 둡니다.</p><div id="drop"><input id="file" type="file" multiple accept=".md,.markdown,.txt,.zip" aria-label="md 또는 zip 파일" style="border:0;padding:8px 0"></div><p id="fMsg" class="dim" role="status" style="margin-top:10px"></p></section>
   <section><h3>엑셀에서 가져오기</h3><p>Issues, Questions, Decisions, Design List 시트를 알아봅니다. 엑셀에서 제목 줄까지 표를 복사해 붙여 넣어도 됩니다. 다시 가져오면 같은 항목은 겹치지 않고, 앱에서 고친 칸은 그대로 둡니다.</p><div class="fg" style="max-width:640px"><div><label for="eProj">프로젝트 칸이 없는 시트의 프로젝트</label><input id="eProj" autocomplete="off"></div><div><label for="eFile">엑셀 파일</label><input id="eFile" type="file" accept=".xlsx,.xlsm,.xls,.csv" style="border:0;padding:8px 0"></div><div class="wide"><label for="ePaste">또는 표 붙여 넣기</label><textarea id="ePaste" rows="3"></textarea></div></div><div id="eMsg" role="status" style="margin:10px 0"></div><button id="eGo" class="main" hidden>가져오기</button></section>
   <section><h3>모두 내려받기</h3><p>노트는 md로, 업무 항목은 엑셀에서 열리는 csv로 묶어 zip으로 받습니다. 노트 폴더는 Obsidian vault에 그대로 넣을 수 있습니다.</p><button id="xAll" class="main">zip 받기</button><p id="xMsg" class="dim" role="status" style="margin-top:10px"></p></section>
   <section><h3>전체 백업</h3><p>노트, 업무 항목, 설정을 파일 하나로 받거나 다시 불러옵니다. 불러올 때 이미 있는 것은 더 나중에 고친 쪽을 남깁니다. 이 파일에는 내용이 모두 들어 있으니 GitHub에 올리지 마세요.</p><div class="row"><button id="bOut" class="main">백업 받기</button><label for="bIn">백업 불러오기</label><input id="bIn" type="file" accept=".json" style="border:0;width:auto;padding:8px 0"></div><p id="bMsg" class="dim" role="status" style="margin-top:10px"></p></section>
-  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-29 (4)</p></section>
+  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-29 (5)</p></section>
 </div></section>
 <style>
 #tabs{display:none}.mobi{display:none}.mob{display:none}
@@ -393,7 +393,7 @@ const sortKey = n => (n.date || n.created?.slice(0, 10) || '') + (n.created || '
 
 /* ---------- 저장 ---------- */
 const chain = new Map();
-function queue(id, fn) { const p = (chain.get(id) || Promise.resolve()).catch(() => {}).then(fn); chain.set(id, p); return p; }
+function queue(id, fn) { const p = (chain.get(id) || Promise.resolve()).catch(() => {}).then(fn); chain.set(id, p); p.then(() => pushLater(), () => {}); return p; }
 const need = () => { if (!db) { toast('저장소에 연결되지 않았습니다. 잠시 뒤 다시 해 주세요.'); return false; } return true; };
 const failMsg = e => e?.code === 'quota_exceeded' ? '저장 공간이 찼습니다. 안 쓰는 노트를 지워 주세요.' : e?.code === 'invalid_argument' ? '저장하지 못했습니다. 노트가 너무 길거나 쓰기 권한이 없습니다.' : '저장하지 못했습니다. 연결을 확인하고 다시 해 주세요.';
 async function patch(id, fields) {
@@ -412,7 +412,7 @@ async function changeTask(id, line, raw, change) {
       const L = snap.data().body.split('\n'); const i = L[line] === raw ? line : L.indexOf(raw);
       if (i < 0) throw { code: 'moved' };
       const next = buildTask(raw, change); L[i] = next; undo = { i, next };
-      const f = { body: L.join('\n'), edited: true, updated: new Date().toISOString() };
+      const f = { body: L.join('\n'), ...('text' in change ? { edited: true } : {}), updated: new Date().toISOString() };
       notes.set(id, { ...notes.get(id), ...f }); refresh();
       await db.doc('notes/' + id).update(f);
     });
@@ -672,26 +672,34 @@ $('nMore').onclick = async () => {
 /* ---------- 가져오기 ---------- */
 const folderOf = name => /weekly_report|주간.?리포트/i.test(name) ? '주간 리포트' : /^\d{4}-\d\d-\d\d( |\.|$)/.test(name) ? '메모' : /meeting|회의|session|review|_call_|kickoff/i.test(name) ? '회의록' : '노트';
 const dateOf = (name, body, alt) => (body.match(new RegExp(`^date:\\s*["']?(${DATE})`, 'm')) || name.match(new RegExp(`(${DATE})`)) || [])[1] || alt || '';
-// 새 내용으로 바꿀 때 앱에 있던 완료·추적 안 함 표시를 같은 할 일 줄에 이어 붙인다.
+// 새 내용으로 바꿀 때 앱에서 적은 완료 표시, 담당, Due 등을 같은 할 일 줄에 이어 붙인다.
 function carry(oldBody, newBody) {
   const key = s => s.replace(/[\s·]/g, ''), m = new Map();
-  for (const l of oldBody.split('\n')) { const t = parseTask(l, 0); if (t && t.state !== 'open') m.set(key(t.text), t); }
-  return newBody.split('\n').map(l => { const t = parseTask(l, 0), o = t && t.state === 'open' && m.get(key(t.text)); return o ? l.replace(TASK, (_, a, b, c, d) => a + (o.state === 'drop' ? '-' : 'x') + c + d + (o.doneAt ? ' ✅ ' + o.doneAt : '')) : l; }).join('\n');
+  for (const l of oldBody.split('\n')) { const t = parseTask(l, 0); if (t) m.set(key(t.text), t); }
+  return newBody.split('\n').map(l => {
+    const t = parseTask(l, 0), o = t && m.get(key(t.text)); if (!o) return l;
+    const c = {}; for (const k of ['owner', 'block', 'purpose', 'due']) if (o[k] && !t[k]) c[k] = o[k]; if (o.hot && !t.hot) c.hot = true;
+    if (Object.keys(c).length) l = buildTask(l, c);
+    return t.state === 'open' && o.state !== 'open' ? l.replace(TASK, (_, a, b, c, d) => a + (o.state === 'drop' ? '-' : 'x') + c + d + (o.doneAt ? ' ✅ ' + o.doneAt : '')) : l;
+  }).join('\n');
 }
+// 체크 상태와 상관없이 글이 같은지 보는 번호. Claude가 앱의 글을 바탕으로 고친 새 파일은 app_base에 이 번호를 적어 온다.
+const BASE = /^app_base:\s*"?(\w+)"?\s*\n/m;
+const revOf = body => hid(body.replace(BASE, '').split('\n').map(l => parseTask(l, 0)?.text ?? l.trimEnd()).join('\n').trim());
 async function bring(items, msg) { // items: {name, body, folder, driveId, driveModified, created}
   const r = { add: 0, upd: 0, same: 0, skip: 0, fail: 0 }; let i = 0;
   for (const f of items) {
     msg.textContent = `${++i} / ${items.length} 가져오는 중`;
     try {
       if (f.load) f.body = await f.load();
-      const raw = f.body, id = hid(f.name), now = new Date().toISOString();
+      const based = (f.body.match(BASE) || [])[1], raw = f.body = f.body.replace(BASE, ''), id = hid(f.name), now = new Date().toISOString();
       await queue(id, async () => {
         const s = await db.doc('notes/' + id).get(), o = s.exists ? s.data() : null; if (o) f.body = carry(o.body, raw); const dr = f.driveId ? { driveId: f.driveId, driveModified: f.driveModified } : {};
         let n;
         if (!o) { n = { name: f.name, body: f.body, folder: f.folder || folderOf(f.name), date: dateOf(f.name, f.body, (f.created || now).slice(0, 10)), driveId: '', driveModified: '', edited: false, trashed: false, created: f.created || now, updated: now, ...dr }; await db.doc('notes/' + id).set(n); r.add++; }
         else if (o.body === f.body) { r.same++; if (dr.driveId && o.driveModified !== dr.driveModified) await db.doc('notes/' + id).update(dr); n = { ...o, ...dr }; }
-        else if (o.edited || o.trashed) { r.skip++; if (dr.driveId) await db.doc('notes/' + id).update(dr); n = { ...o, ...dr }; }
-        else { const u = { body: f.body, date: dateOf(f.name, f.body, o.date), updated: now, ...dr }; await db.doc('notes/' + id).update(u); n = { ...o, ...u }; r.upd++; }
+        else if (o.trashed || (o.edited && based !== revOf(o.body))) { r.skip++; if (dr.driveId) await db.doc('notes/' + id).update(dr); n = { ...o, ...dr }; }
+        else { const u = { body: f.body, edited: false, date: dateOf(f.name, f.body, o.date), updated: now, ...dr }; await db.doc('notes/' + id).update(u); n = { ...o, ...u }; r.upd++; }
         notes.set(id, { ...n, id });
       });
     } catch (e) { r.fail++; if (e?.code === 'quota_exceeded') { msg.textContent = failMsg(e); return r; } if (DENY[e?.code]) { msg.textContent = DENY[e.code]; return r; } }
@@ -743,10 +751,41 @@ async function checkDrive(quiet) {
     msg.textContent = found.length ? `새 파일이나 바뀐 파일이 ${found.length}개 있습니다.` : `새 파일이 없습니다. Drive의 md 파일 ${best.size}개를 확인했습니다.`;
     $('dGet').hidden = !found.length; $('dGet').textContent = `${found.length}개 가져오기`;
     if (quiet && found.length) toast(`Drive에 새 노트가 ${found.length}개 있습니다.`, '가져오기', () => { go('sync'); getDrive(); });
-  } catch (e) { if (!quiet) msg.textContent = driveMsg(e); }
+    return true;
+  } catch (e) { if (!quiet) msg.textContent = driveMsg(e); return false; }
 }
-async function getDrive() { if (!need()) return; $('dGet').hidden = true; await bring(found.map(f => ({ name: f.title, folder: f.F.folder, driveId: f.id, driveModified: f.modifiedTime, created: f.createdTime, load: () => driveText(f.id) })), $('dMsg')); found = []; }
+const driveItem = f => ({ name: f.title, folder: /^weekly_report/i.test(f.title) ? '주간 리포트' : f.F.folder, driveId: f.id, driveModified: f.modifiedTime, created: f.createdTime, load: () => driveText(f.id) });
+async function getDrive() { if (!need()) return; $('dGet').hidden = true; await bring(found.map(driveItem), $('dMsg')); found = []; }
 $('dCheck').onclick = async () => { if (!need()) return; $('dCheck').disabled = true; await checkDrive(); $('dCheck').disabled = false; }; $('dGet').onclick = getDrive;
+// 앱의 지금 상태를 파일 하나로 Drive에 저장한다. Claude의 예약 작업이 이 파일을 읽는다.
+const STATUS = 'app_status.json';
+function statusFile() {
+  const ns = [...notes.values()].sort((a, b) => sortKey(b).localeCompare(sortKey(a))), tasks = [], bodies = {};
+  const list = ns.map(n => { const p = parse(n); if (!n.trashed) for (const t of p.tasks) tasks.push({ note: n.name, project: t.proj, text: t.text, state: t.state, hot: t.hot, owner: t.owner, block: t.block, purpose: t.purpose, due: t.due, done: t.doneAt }); if (!n.trashed && (n.edited || !n.driveId)) bodies[n.name] = n.body; return { name: n.name, folder: n.folder, date: n.date, title: p.title, rev: revOf(n.body), edited: !!n.edited, trashed: !!n.trashed, updated: n.updated }; });
+  const c = k => tasks.filter(t => t.state === k).length;
+  return { v: 1, at: new Date().toISOString(), counts: { open: c('open'), done: c('done'), drop: c('drop') }, notes: list, tasks, bodies, items: liveItems().map(({ extra, ...i }) => i) };
+}
+let pushT, pushing = null, lastPush = store.get('syncAt') || '';
+const at = s => { const d = new Date(s), p = `${pad(d.getHours())}:${pad(d.getMinutes())}`; return !s ? '' : day(d) === day() ? p : `${d.getMonth() + 1}/${d.getDate()} ${p}`; };
+const showAt = () => { $('sAt').textContent = at(lastPush); $('dOut').textContent = lastPush ? `마지막으로 Drive에 저장한 시각: ${at(lastPush)}` : ''; };
+function pushStatus() {
+  clearTimeout(pushT);
+  return pushing ??= (async () => { try { await drive('save_file', { title: STATUS, parentId: DRIVE_PARENT, textContent: JSON.stringify(statusFile()), contentMimeType: 'application/json' }); lastPush = new Date().toISOString(); store.set('syncAt', lastPush); showAt(); } finally { pushing = null; } })();
+}
+// Drive 허용이 살아 있는 동안에는 고친 내용을 20초 뒤에 저절로 저장한다.
+async function pushLater() { const m = await claude.use('mcp').catch(() => null); if (!m?.ready?.()) return; clearTimeout(pushT); pushT = setTimeout(() => { if (m.ready()) pushStatus().catch(() => {}); }, 20000); }
+let syncing = false;
+async function syncAll() {
+  if (syncing || !need()) return; if (!ready) return toast('노트를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');
+  syncing = true; $('sSync').disabled = $('dSync').disabled = true; $('sAt').textContent = '...';
+  try {
+    if (!await checkDrive()) { go('sync'); return toast($('dMsg').textContent); }
+    const n = found.length; let r = null; if (n) { $('dGet').hidden = true; r = await bring(found.map(driveItem), $('dMsg')); found = []; }
+    await pushStatus(); toast(n ? `${r.add ? `새 노트 ${r.add}개를 가져오고 ` : ''}현재 상태를 Drive에 저장했습니다.` : '새 노트가 없습니다. 현재 상태를 Drive에 저장했습니다.');
+  } catch (e) { $('dOut').textContent = driveMsg(e); toast(driveMsg(e)); }
+  finally { syncing = false; $('sSync').disabled = $('dSync').disabled = false; $('sAt').textContent = at(lastPush); }
+}
+$('sSync').onclick = $('dSync').onclick = syncAll; showAt();
 async function toDrive(n) {
   toast('Drive에 저장하는 중');
   try {

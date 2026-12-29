@@ -67,7 +67,7 @@
     if (r.ok) return r;
     if (r.status === 401) tok = '';
     const j = await r.json().catch(() => ({})), m = j.error?.message || r.status;
-    throw { message: /has not been used|disabled|accessNotConfigured/i.test(JSON.stringify(j)) ? 'Google Cloud에서 Google Drive API를 켜 주세요. 안내의 "Drive 연결"에 방법이 있습니다.' : r.status === 403 ? 'Drive 읽기를 허용하지 않았습니다. 다시 눌러 권한에 모두 체크해 주세요.' : String(m) };
+    throw { status: r.status, message: /has not been used|disabled|accessNotConfigured/i.test(JSON.stringify(j)) ? 'Google Cloud에서 Google Drive API를 켜 주세요. 안내의 "Drive 연결"에 방법이 있습니다.' : r.status === 403 ? 'Drive 읽기를 허용하지 않았습니다. 다시 눌러 권한에 모두 체크해 주세요.' : String(m) };
   }
   const F = 'files(id,name,mimeType,modifiedTime,createdTime),nextPageToken';
   const tools = {
@@ -77,15 +77,22 @@
       return { payload: { files: j.files.map(f => ({ ...f, title: f.name })), nextPageToken: j.nextPageToken || '' } };
     },
     async download_file_content(i) { return { content: [{ type: 'resource', resource: { text: await (await api(`drive/v3/files/${encodeURIComponent(i.fileId)}?alt=media`)).text() } }] }; },
-    async create_file(i) {
-      const meta = { name: i.title, mimeType: i.contentMimeType, parents: [i.parentId] }, b = 'b' + Math.random().toString(36).slice(2);
-      const r = i.textContent == null ? await api('drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) })
-        : await api('upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${b}` }, body: `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: text/markdown; charset=UTF-8\r\n\r\n${i.textContent}\r\n--${b}--` });
-      return { payload: await r.json() };
+    // 폴더에 쓸 권한이 없으면 '내 드라이브'에 만든다. 이 앱은 자기가 만든 파일만 고칠 수 있다.
+    async create_file(i) { try { return await create(i); } catch (e) { if (i.parentId && (e.status === 403 || e.status === 404)) return create({ ...i, parentId: '' }); throw e; } },
+    async save_file(i) {
+      const q = `name = '${i.title}' and trashed = false and 'me' in owners`, j = await (await api('drive/v3/files?' + new URLSearchParams({ q, fields: 'files(id)', orderBy: 'modifiedTime desc', pageSize: 5 }))).json();
+      for (const f of j.files || []) try { return { payload: await (await api(`upload/drive/v3/files/${f.id}?uploadType=media&fields=id`, { method: 'PATCH', headers: { 'Content-Type': i.contentMimeType + '; charset=UTF-8' }, body: i.textContent })).json() }; } catch (e) { if (e.status !== 403 && e.status !== 404) throw e; }
+      return tools.create_file(i);
     }
   };
+  async function create(i) {
+      const meta = { name: i.title, mimeType: i.contentMimeType, ...(i.parentId ? { parents: [i.parentId] } : {}) }, b = 'b' + Math.random().toString(36).slice(2);
+      const r = i.textContent == null ? await api('drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) })
+        : await api('upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${b}` }, body: `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${i.contentMimeType}; charset=UTF-8\r\n\r\n${i.textContent}\r\n--${b}--` });
+      return { payload: await r.json() };
+  }
   const caps = {
-    db, mcp: { callTool: (s, t, i) => tools[t](i) },
+    db, mcp: { callTool: (s, t, i) => tools[t](i), ready: () => !!tok && Date.now() < until },
     downloads: { save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } }
   };
   window.claude = { use: async n => { await signedIn; return caps[n] || null; } };
