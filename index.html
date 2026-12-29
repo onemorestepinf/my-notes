@@ -175,7 +175,7 @@ select{width:auto;max-width:100%}
   <section><h3>엑셀에서 가져오기</h3><p>Issues, Questions, Decisions, Design List 시트를 알아봅니다. 엑셀에서 제목 줄까지 표를 복사해 붙여 넣어도 됩니다. 다시 가져오면 같은 항목은 겹치지 않고, 앱에서 고친 칸은 그대로 둡니다.</p><div class="fg" style="max-width:640px"><div><label for="eProj">프로젝트 칸이 없는 시트의 프로젝트</label><input id="eProj" autocomplete="off"></div><div><label for="eFile">엑셀 파일</label><input id="eFile" type="file" accept=".xlsx,.xlsm,.xls,.csv" style="border:0;padding:8px 0"></div><div class="wide"><label for="ePaste">또는 표 붙여 넣기</label><textarea id="ePaste" rows="3"></textarea></div></div><div id="eMsg" role="status" style="margin:10px 0"></div><button id="eGo" class="main" hidden>가져오기</button></section>
   <section><h3>모두 내려받기</h3><p>노트는 md로, 업무 항목은 엑셀에서 열리는 csv로 묶어 zip으로 받습니다. 노트 폴더는 Obsidian vault에 그대로 넣을 수 있습니다.</p><button id="xAll" class="main">zip 받기</button><p id="xMsg" class="dim" role="status" style="margin-top:10px"></p></section>
   <section><h3>전체 백업</h3><p>노트, 업무 항목, 설정을 파일 하나로 받거나 다시 불러옵니다. 불러올 때 이미 있는 것은 더 나중에 고친 쪽을 남깁니다. 이 파일에는 내용이 모두 들어 있으니 GitHub에 올리지 마세요.</p><div class="row"><button id="bOut" class="main">백업 받기</button><label for="bIn">백업 불러오기</label><input id="bIn" type="file" accept=".json" style="border:0;width:auto;padding:8px 0"></div><p id="bMsg" class="dim" role="status" style="margin-top:10px"></p></section>
-  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-29 (1)</p></section>
+  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-29 (2)</p></section>
 </div></section>
 <style>
 #tabs{display:none}.mobi{display:none}.mob{display:none}
@@ -534,11 +534,18 @@ function refresh() { cancelAnimationFrame(frame); frame = requestAnimationFrame(
 
 /* ---------- 이동 ---------- */
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+// 연 노트가 지금 고른 폴더나 주제에 없으면, 메뉴와 목록을 그 노트가 있는 폴더로 맞춘다.
+function fitFolder() {
+  const n = notes.get(cur); if (!n || view() !== 'note') return;
+  const ok = n.trashed ? S.folder === '휴지통' && !S.topic : S.topic ? parse(n).topics.includes(S.topic) : S.folder === '모든 노트' || S.folder === n.folder;
+  if (!ok) { S.topic = ''; S.folder = n.trashed ? '휴지통' : n.folder; $('q').value = ''; keep(); }
+}
 async function route() {
   const h = location.hash.slice(1) || 'list';
   if (editing && h !== cur && !await stopEdit()) { if (!$('clash').hidden) { toast('먼저 어느 글을 남길지 골라 주세요.'); } history.replaceState(null, '', '#' + cur); return; }
   if (/^n[0-9a-f]+$/.test(h)) { if (cur !== h) { cur = h; $('note').scrollTop = 0; } $('app').dataset.view = 'note'; }
   else { $('app').dataset.view = ['tasks', 'sync', 'topics', 'items'].includes(h) ? h : 'list'; }
+  fitFolder();
   if (view() === 'list' && innerWidth <= 820) cur = null;
   refresh();
 }
@@ -987,7 +994,7 @@ async function start(d = {}) {
   db.collection('notes').onSnapshot(s => {
     clearTimeout(slow);
     const next = new Map(); for (const x of s.docs) { const v = x.data(), o = notes.get(x.id); next.set(x.id, o && o.updated > v.updated ? o : { ...v, id: x.id }); }
-    notes = next; ready = true; refresh();
+    notes = next; if (!ready) fitFolder(); ready = true; refresh();
     if (editing && !dirty && notes.get(cur) && notes.get(cur).updated !== base) { $('ta').value = notes.get(cur).body; base = notes.get(cur).updated; }
     if (first && !s.metadata.fromCache) { first = false; if (d.editing && notes.get(cur)) startEdit(); }
   }, () => { clearTimeout(slow); fail('저장소 연결이 끊겼습니다. 페이지를 다시 열어 주세요.'); });
