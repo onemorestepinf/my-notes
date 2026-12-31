@@ -103,7 +103,7 @@ select{width:auto;max-width:100%}
 .hot{color:var(--red);font-weight:600}
 .t .more{font-size:14px;color:var(--dim)}
 #edit{display:flex;flex-direction:column;gap:8px;min-height:calc(100% - 58px);padding-bottom:16px}
-#ta{flex:1;min-height:320px;width:100%;resize:none;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg);line-height:1.65;font-size:16px}
+textarea,.it .tx,.tb td,.br>*{tab-size:4}#md li.task :is(ul,ol){padding-left:0;margin-left:50px}#ta{flex:1;min-height:320px;width:100%;resize:none;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg);line-height:1.65;font-size:16px}
 #tools{display:flex;overflow-x:auto;gap:4px}#tools button{flex:none;border:1px solid var(--line)}
 #clash{background:var(--soft);border:2px solid var(--red);border-radius:8px;padding:12px}
 </style>
@@ -151,14 +151,14 @@ select{width:auto;max-width:100%}
 </div></section>
 <style>
 #items2{grid-column:2/4;display:none;overflow-y:auto}[data-view=items] #items2{display:block}[data-view=items] :is(#list,#note){display:none}
-#items2 .wrap,#tasks .wrap{max-width:1640px}.wrap .tb{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}.tb.tall{max-height:calc(100vh - 80px)}.tb table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:15px;line-height:1.5}.tb :is(th,td){text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);white-space:pre-line}.tb :is(th,td):first-child{border-left:0}.tb tr:last-child td{border-bottom:0}.tb th{position:sticky;top:0;z-index:2;background:var(--soft);padding:0;white-space:normal}.tb th button{width:100%;text-align:left;font-weight:600;font-size:14px;padding:0 10px;border-radius:0;min-height:42px;line-height:1.3}.tb th>span{display:block;padding:10px;font-size:14px;font-weight:600}.tb .k{position:sticky;left:0;z-index:1;background:var(--bg);font-weight:500}.tb th.k{z-index:3;background:var(--soft)}.tb .ck1{position:sticky;left:0;z-index:1;background:var(--bg);padding:0!important}.tb th.ck1{z-index:3;background:var(--soft)}.tb .ck1+.k{left:44px}.tb tbody tr{cursor:pointer}.tb tbody tr:hover td{background:var(--pick)}.tb .cl{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.tb .off .k{color:var(--dim)}.tb .tt.off .k .cl{text-decoration:line-through}.tb td button{min-height:32px;padding:2px 0;text-align:left;font-size:14px;line-height:1.4;color:var(--blue)}.tb td .plain{padding:2px 10px}.tb td .kt{font-size:15px;color:inherit;font-weight:500;line-height:1.5;border-radius:2px;min-height:0;padding:0}.tb td select{min-height:32px;width:100%;padding:0 4px;font-size:14px;font-weight:600;color:var(--blue)}.tb tr.g{cursor:default}.tb tr.g td{background:var(--soft)!important;padding:4px 10px}.gh{position:sticky;left:10px;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(100%,calc(100vw - 54px))}.tb .gh [data-fold]{display:flex;gap:8px;align-items:baseline;font-weight:600;font-size:15px;color:var(--ink);min-height:40px;min-width:0;white-space:normal}.gh .ar{font-size:12px;width:14px;flex:none}.tb .gh .plain{flex:none;font-size:14px;padding:2px 10px}.fb{margin:10px 0 0}.xh{display:flex;justify-content:space-between;align-items:center;gap:12px}.xh .plain{font-weight:400}.fb :disabled{opacity:.45}#toast{width:max-content;max-width:calc(100vw - 32px)}#toast button{white-space:nowrap}.tb .n{color:var(--dim)}#items2 h3{font-size:18px;margin:26px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+#items2 .wrap,#tasks .wrap{max-width:1640px}.wrap .tb{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}.tb.tall{max-height:calc(100vh - 80px)}.tb table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:15px;line-height:1.5}.tb :is(th,td){text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);white-space:pre-wrap}.tb :is(th,td):first-child{border-left:0}.tb tr:last-child td{border-bottom:0}.tb th{position:sticky;top:0;z-index:2;background:var(--soft);padding:0;white-space:normal}.tb th button{width:100%;text-align:left;font-weight:600;font-size:14px;padding:0 10px;border-radius:0;min-height:42px;line-height:1.3}.tb th>span{display:block;padding:10px;font-size:14px;font-weight:600}.tb .k{position:sticky;left:0;z-index:1;background:var(--bg);font-weight:500}.tb th.k{z-index:3;background:var(--soft)}.tb .ck1{position:sticky;left:0;z-index:1;background:var(--bg);padding:0!important}.tb th.ck1{z-index:3;background:var(--soft)}.tb .ck1+.k{left:44px}.tb tbody tr{cursor:pointer}.tb tbody tr:hover td{background:var(--pick)}.tb .cl{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.tb .off .k{color:var(--dim)}.tb .tt.off .k .cl{text-decoration:line-through}.tb td button{min-height:32px;padding:2px 0;text-align:left;font-size:14px;line-height:1.4;color:var(--blue)}.tb td .plain{padding:2px 10px}.tb td .kt{font-size:15px;color:inherit;font-weight:500;line-height:1.5;border-radius:2px;min-height:0;padding:0}.tb td select{min-height:32px;width:100%;padding:0 4px;font-size:14px;font-weight:600;color:var(--blue)}.tb tr.g{cursor:default}.tb tr.g td{background:var(--soft)!important;padding:4px 10px}.gh{position:sticky;left:10px;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(100%,calc(100vw - 54px))}.tb .gh [data-fold]{display:flex;gap:8px;align-items:baseline;font-weight:600;font-size:15px;color:var(--ink);min-height:40px;min-width:0;white-space:normal}.gh .ar{font-size:12px;width:14px;flex:none}.tb .gh .plain{flex:none;font-size:14px;padding:2px 10px}.fb{margin:10px 0 0}.xh{display:flex;justify-content:space-between;align-items:center;gap:12px}.xh .plain{font-weight:400}.fb :disabled{opacity:.45}#toast{width:max-content;max-width:calc(100vw - 32px)}#toast button{white-space:nowrap}.tb .n{color:var(--dim)}#items2 h3{font-size:18px;margin:26px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .kinds,#iFlags{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;align-items:center}.kinds button,#iFlags button{flex:none;min-height:40px;border:1px solid var(--line)}
 .kinds [aria-pressed=true]{background:var(--blue);color:var(--onblue);font-weight:600}#iFlags button b{color:var(--red)}#iFlags span{flex:none}#iFlags [aria-pressed=true]{border:2px solid var(--red)}
 #iF{margin:10px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.4fr auto;gap:8px}#iF select{width:100%}
 .it{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px;line-height:1.5}
-.it .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;font-weight:500}.it .an{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;color:var(--dim);margin-top:2px}
+.it .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;font-weight:500}.it .an{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;color:var(--dim);margin-top:2px}
 .it .sub{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--dim);margin-top:4px}.it .st{color:var(--blue);font-weight:600}.off .tx,.off>button b{color:var(--dim)}.sub .hot{color:var(--red)}
-.bd{overflow:auto;max-height:calc(100vh - 90px);border-bottom:1px solid var(--line)}.br{display:grid;grid-template-columns:var(--c);min-width:var(--w);border-bottom:1px solid var(--line)}.br>*{padding:8px;font-size:14px;line-height:1.45;border-left:1px solid var(--line);white-space:pre-line;overflow-wrap:anywhere;min-width:0}.br>:first-child{border:0;text-align:left;border-radius:0;white-space:normal;position:sticky;left:0;background:var(--bg);z-index:1}.br small{display:block;color:var(--dim);font-size:13px}.br b{font-size:15px}
+.bd{overflow:auto;max-height:calc(100vh - 90px);border-bottom:1px solid var(--line)}.br{display:grid;grid-template-columns:var(--c);min-width:var(--w);border-bottom:1px solid var(--line)}.br>*{padding:8px;font-size:14px;line-height:1.45;border-left:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.br>:first-child{border:0;text-align:left;border-radius:0;white-space:normal;position:sticky;left:0;background:var(--bg);z-index:1}.br small{display:block;color:var(--dim);font-size:13px}.br b{font-size:15px}
 .br.hd{position:sticky;top:0;background:var(--bg);font-weight:600;z-index:2;border-bottom:2px solid var(--ink)}.hd button{border-radius:0;font-weight:600;text-align:left}.hd [aria-pressed=true]{background:var(--blue);color:var(--onblue)}.hd [aria-pressed=true] small{color:inherit}.br .wc{text-align:left;border-radius:0;display:flex;align-items:flex-start}.br>[data-item]{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.wb :disabled{opacity:.45}.br .wc:hover{background:var(--pick)}.br .now{background:var(--pick)}
 .br textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px;resize:vertical;font-size:16px}.br .prev{display:none}.br .prev.far{display:block;color:var(--dim);margin-bottom:6px}.br .more{font-size:14px;color:var(--blue);padding:0 4px}
 #items2 h3.bc{min-width:var(--w);margin:0;padding:12px 8px 6px;font-size:16px;border-bottom:1px solid var(--ink);background:var(--soft)}.bc>span{position:sticky;left:8px}.wb{margin:12px 0 4px}.wb label{font-size:14px;color:var(--dim)}.wb select,.wb input{width:auto}.wt{margin:4px 0 8px}.mw{display:none}
@@ -185,7 +185,7 @@ select{width:auto;max-width:100%}
   <section class="wk"><h3>엑셀에서 가져오기</h3><p>Issues, Questions, Decisions, Design List 시트를 알아봅니다. 엑셀에서 제목 줄까지 표를 복사해 붙여 넣어도 됩니다. 다시 가져오면 같은 항목은 겹치지 않고, 앱에서 고친 칸은 그대로 둡니다.</p><div class="fg" style="max-width:640px"><div><label for="eProj">프로젝트 칸이 없는 시트의 프로젝트</label><input id="eProj" autocomplete="off"></div><div><label for="eFile">엑셀 파일</label><input id="eFile" type="file" accept=".xlsx,.xlsm,.xls,.csv" style="border:0;padding:8px 0"></div><div class="wide"><label for="ePaste">또는 표 붙여 넣기</label><textarea id="ePaste" rows="3"></textarea></div></div><div id="eMsg" role="status" style="margin:10px 0"></div><button id="eGo" class="main" hidden>가져오기</button></section>
   <section><h3>모두 내려받기</h3><p>노트는 md로, 업무 항목은 엑셀에서 열리는 csv로 묶어 zip으로 받습니다. 노트 폴더는 Obsidian vault에 그대로 넣을 수 있습니다.</p><button id="xAll" class="main">zip 받기</button><p id="xMsg" class="dim" role="status" style="margin-top:10px"></p></section>
   <section><h3>전체 백업</h3><p>노트, 업무 항목, 설정을 파일 하나로 받거나 다시 불러옵니다. 불러올 때 이미 있는 것은 더 나중에 고친 쪽을 남깁니다. 이 파일에는 내용이 모두 들어 있으니 GitHub에 올리지 마세요.</p><div class="row"><button id="bOut" class="main">백업 받기</button><label for="bIn">백업 불러오기</label><input id="bIn" type="file" accept=".json" style="border:0;width:auto;padding:8px 0"></div><p id="bMsg" class="dim" role="status" style="margin-top:10px"></p></section>
-  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-31 (2)</p></section>
+  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-31 (3)</p></section>
 </div></section>
 <style>
 #tabs{display:none}.mobi{display:none}.mob{display:none}
@@ -366,9 +366,23 @@ function taskHTML(t, id) {
 }
 const pure = h => window.DOMPurify ? DOMPurify.sanitize(h, { FORBID_TAGS: ['style', 'form', 'button', 'select', 'textarea', 'iframe'], FORBID_ATTR: ['style'] }) : null;
 const inline = s => { try { return pure(marked.parseInline(s)) ?? esc(s); } catch { return esc(s); } };
+// 탭으로 들여 쓴 줄을 읽기 화면에서도 들여 보이게 한다. 그대로 두면 markdown이 코드로 읽거나 탭을 버린다.
+function tabs(lines) {
+  let st = [], blank = true, fence = false;
+  return lines.map(l => {
+    if (/^\s*(```|~~~)/.test(l)) { fence = !fence; return l; } if (fence) return l;
+    if (!l.trim()) { blank = true; return l; }
+    const ws = l.match(/^[ \t]*/)[0], tab = ws.includes('\t'), body = l.slice(ws.length), m = body.match(/^([-*+]|\d+[.)])[ \t]/), was = blank; blank = false;
+    let col = 0; for (const c of ws) col += c === '\t' ? 4 - col % 4 : 1;
+    if (m) { if (was && !ws) st = []; while (st.length && col <= st.at(-1).col) st.pop(); const u = st.at(-1), out = tab ? u ? u.out + u.w : 0 : col; st.push({ col, out, w: m[1].length + 1 }); return tab ? ' '.repeat(out) + body : l; }
+    if (!tab) { if (!ws && (was || /^#/.test(body))) st = []; return l; }
+    if (was) st = [];
+    return body[0] === '|' ? body : '&emsp;'.repeat(Math.max(1, Math.round(col / 2))) + body;
+  });
+}
 function renderNote(n) {
   const p = parse(n), at = new Map(p.tasks.map(t => [t.line, t]));
-  const src = p.body.split('\n').map((l, i) => i < p.start ? null : at.has(i) ? l.replace(TASK, (_, a, b, c) => `${a} ${c}task`) : l).filter(l => l !== null).join('\n');
+  const src = tabs(p.body.split('\n').map((l, i) => i < p.start ? null : at.has(i) ? l.replace(TASK, (_, a, b, c) => `${a} ${c}task`) : l).filter(l => l !== null)).join('\n');
   let html = null; try { html = pure(marked.parse(src)); } catch {}
   const box = $('read');
   box.innerHTML = `<div class="meta">${n.date ? `<span class="dim">${esc(n.date)}</span>` : ''}<span class="dim">${esc(n.folder)}</span>${p.topics.slice(0, 14).map(t => `<button class="tag" data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div><div id="md"></div>`;
@@ -482,7 +496,30 @@ function put(before, after = '', line = false) {
   else { const mid = t.value.slice(a, b); document.execCommand('insertText', false, before + mid + after) || t.setRangeText(before + mid + after, a, b, 'end'); t.setSelectionRange(a + before.length, a + before.length + mid.length); }
   t.dispatchEvent(new Event('input'));
 }
-const TOOLS = [['할 일', () => put('- [ ] ', '', true)], ['목록', () => put('- ', '', true)], ['제목', () => put('## ', '', true)], ['굵게', () => put('**', '**')], ['[[링크]]', () => put('[[', ']]')], ['날짜', () => put(day())]];
+// 글 상자 안의 Tab. 목록이거나 여러 줄을 골랐으면 줄 전체를, 아니면 커서 자리를 들여 쓴다.
+const LI = /^\s*([-*+]|\d+[.)]) /;
+function indent(t, back) {
+  const v = t.value, a = t.selectionStart, b = t.selectionEnd, st = v.lastIndexOf('\n', a - 1) + 1; t.focus();
+  const rep = (x, y, text) => { t.setSelectionRange(x, y); if (!(text ? document.execCommand('insertText', false, text) : document.execCommand('delete'))) { t.setRangeText(text, x, y, 'end'); t.dispatchEvent(new Event('input', { bubbles: true })); } };
+  const many = v.slice(a, b).includes('\n'); let en = v.indexOf('\n', many && v[b - 1] === '\n' ? b - 1 : b); if (en < 0) en = v.length;
+  const old = v.slice(st, en);
+  if (!back && !many && !LI.test(old)) return rep(a, b, '\t');
+  const cut = l => back ? l.replace(LI.test(l) ? /^(\t| {1,2})/ : /^(\t| {1,4})/, '') : l.trim() ? '\t' + l : l, ls = old.split('\n'), now = ls.map(cut).join('\n');
+  if (now === old) return;
+  const top = t.scrollTop, d = cut(ls[0]).length - ls[0].length; rep(st, en, now);
+  if (many) t.setSelectionRange(st, st + now.length); else t.setSelectionRange(Math.max(st, a + d), Math.max(st, b + d)); t.scrollTop = top;
+}
+let tabLate, tabEnd = null, tabOut = false; // Esc 뒤의 Tab은 원래대로 다음 칸으로 간다. 한글 조합 중에는 조합이 끝난 뒤에 넣는다.
+document.addEventListener('keydown', e => {
+  const t = e.target; if (t.tagName !== 'TEXTAREA' || t.id === 'xT' || t.readOnly) return;
+  if (e.key === 'Escape') { tabOut = t.id === 'ta'; return; }
+  if ((e.key !== 'Tab' && e.code !== 'Tab') || e.ctrlKey || e.altKey || e.metaKey) { if (e.key !== 'Shift') tabOut = false; return; }
+  if (tabOut) { tabOut = false; return; }
+  e.preventDefault(); clearTimeout(tabLate); const back = e.shiftKey; if (tabEnd) t.removeEventListener('compositionend', tabEnd); tabEnd = null;
+  if (e.isComposing) t.addEventListener('compositionend', tabEnd = () => { tabEnd = null; clearTimeout(tabLate); tabLate = setTimeout(() => document.activeElement === t && indent(t, back), 60); }, { once: true });
+  else indent(t, back);
+});
+const TOOLS = [['할 일', () => put('- [ ] ', '', true)], ['목록', () => put('- ', '', true)], ['들여쓰기', () => indent($('ta'))], ['내어쓰기', () => indent($('ta'), true)], ['제목', () => put('## ', '', true)], ['굵게', () => put('**', '**')], ['[[링크]]', () => put('[[', ']]')], ['날짜', () => put(day())]];
 $('tools').innerHTML = TOOLS.map((t, i) => `<button data-i="${i}">${esc(t[0])}</button>`).join('');
 $('tools').onmousedown = e => e.preventDefault();
 $('tools').onclick = e => { const b = e.target.closest('button'); if (b) TOOLS[b.dataset.i][1](); };
