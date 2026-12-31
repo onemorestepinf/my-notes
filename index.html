@@ -86,7 +86,7 @@ select{width:auto;max-width:100%}
 #read a{color:var(--blue)}
 #read pre,#read .scroll{overflow-x:auto}
 #read pre{background:var(--soft);padding:12px;border-radius:8px}
-#read table{border-collapse:collapse;font-size:15px}
+#read table{border-collapse:collapse;font-size:15px}.nb{white-space:nowrap}
 #read th,#read td{border:1px solid var(--line);padding:6px 10px;text-align:left;min-width:80px}
 #read blockquote{margin:10px 0;padding:8px 14px;background:var(--soft);border-radius:8px}
 #read img{max-width:100%}
@@ -186,7 +186,7 @@ select{width:auto;max-width:100%}
   <section class="wk"><h3>엑셀에서 가져오기</h3><p>Issues, Questions, Decisions, Design List 시트를 알아봅니다. 엑셀에서 제목 줄까지 표를 복사해 붙여 넣어도 됩니다. 다시 가져오면 같은 항목은 겹치지 않고, 앱에서 고친 칸은 그대로 둡니다.</p><div class="fg" style="max-width:640px"><div><label for="eProj">프로젝트 칸이 없는 시트의 프로젝트</label><input id="eProj" autocomplete="off"></div><div><label for="eFile">엑셀 파일</label><input id="eFile" type="file" accept=".xlsx,.xlsm,.xls,.csv" style="border:0;padding:8px 0"></div><div class="wide"><label for="ePaste">또는 표 붙여 넣기</label><textarea id="ePaste" rows="3"></textarea></div></div><div id="eMsg" role="status" style="margin:10px 0"></div><button id="eGo" class="main" hidden>가져오기</button></section>
   <section><h3>모두 내려받기</h3><p>노트는 md로, 업무 항목은 엑셀에서 열리는 csv로 묶어 zip으로 받습니다. 노트 폴더는 Obsidian vault에 그대로 넣을 수 있습니다.</p><button id="xAll" class="main">zip 받기</button><p id="xMsg" class="dim" role="status" style="margin-top:10px"></p></section>
   <section><h3>전체 백업</h3><p>노트, 그림, 업무 항목, 설정을 파일 하나로 받거나 다시 불러옵니다. 불러올 때 이미 있는 것은 더 나중에 고친 쪽을 남깁니다. 이 파일에는 내용이 모두 들어 있으니 GitHub에 올리지 마세요.</p><div class="row"><button id="bOut" class="main">백업 받기</button><label for="bIn">백업 불러오기</label><input id="bIn" type="file" accept=".json" style="border:0;width:auto;padding:8px 0"></div><p id="bMsg" class="dim" role="status" style="margin-top:10px"></p></section>
-  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-31 (4)</p></section>
+  <section><h3>내 설정</h3><p>Google Drive에서 폴더를 열고 주소를 붙여 넣으세요.</p><div class="fg" style="max-width:640px"><div><label for="cf_회의록">회의록 폴더</label><input id="cf_회의록" autocomplete="off"></div><div><label for="cf_메모">메모 폴더</label><input id="cf_메모" autocomplete="off"></div></div><div class="row" style="margin-top:12px"><button id="cSave" class="main">설정 저장</button><button id="cOut" class="plain">로그아웃</button></div><p class="dim">로그아웃하면 이 기기에 남은 노트 사본도 지웁니다. 앱 버전: 2026-12-31 (5)</p></section>
 </div></section>
 <style>
 #tabs{display:none}.mobi{display:none}.mob{display:none}
@@ -455,6 +455,12 @@ $('pChk').onclick = async () => {
   m.textContent = `그림 ${all.length}장, ${mb(all)}. ` + (un.length ? `어느 노트에도 없는 그림이 ${un.length}장(${mb(un)}) 있습니다. ` : '지울 그림이 없습니다.');
   if (un.length) { const b = document.createElement('button'); b.className = 'plain'; b.textContent = '안 쓰는 그림 지우기'; b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '되돌릴 수 없습니다. 한 번 더 누르면 지웁니다'; return; } b.disabled = true; const now = usedPics(); let k = 0; try { for (const x of un) if (!now.has(x.id)) { await db.doc('pics/' + x.id).delete(); pics.delete(x.id); k++; } m.textContent = `그림 ${k}장을 지웠습니다.`; } catch (e) { m.textContent = failMsg(e); } }; m.append(b); }
 };
+// 날짜는 '-'에서 줄이 바뀌지 않게 묶는다.
+const DATE_NB = /(\d{4}[-.\/]\d{1,2}[-.\/]\d{1,2}|\d{4}-\d{2}(?![\d-])|\d{1,2}[-\/]\d{1,2}(?![\d\/-]))/;
+function keepDates(box) {
+  const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), all = []; while (w.nextNode()) if (DATE_NB.test(w.currentNode.data) && !w.currentNode.parentNode.closest('pre,code')) all.push(w.currentNode);
+  for (const t of all) t.replaceWith(...t.data.split(DATE_NB).map((x, i) => { if (!(i % 2)) return x; const e = document.createElement('span'); e.className = 'nb'; e.textContent = x; return e; }));
+}
 function renderNote(n) {
   const p = parse(n), at = new Map(p.tasks.map(t => [t.line, t]));
   const src = tabs(p.body.split('\n').map((l, i) => i < p.start ? null : at.has(i) ? l.replace(TASK, (_, a, b, c) => `${a} ${c}task`) : l).filter(l => l !== null)).join('\n');
@@ -463,7 +469,7 @@ function renderNote(n) {
   box.innerHTML = `<div class="meta">${n.date ? `<span class="dim">${esc(n.date)}</span>` : ''}<span class="dim">${esc(n.folder)}</span>${p.topics.slice(0, 14).map(t => `<button class="tag" data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div><div id="md"></div>`;
   const md = $('md');
   if (html == null) { md.style.whiteSpace = 'pre-wrap'; md.textContent = p.body; return; }
-  md.innerHTML = html;
+  md.innerHTML = html; keepDates(md);
   queueMicrotask(() => fillPics(md));
   // 화면의 체크박스 순서와 원문의 할 일 줄 순서가 같다.
   [...md.querySelectorAll('li input[type=checkbox]')].forEach((c, i) => {
